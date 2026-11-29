@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform, useInView, animate } from "framer-motion";
+import { useState, useEffect, useRef, type ReactNode, type CSSProperties } from "react";
+import { motion, useInView, animate } from "framer-motion";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { FaDev, FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
-import GradientASCII from "@/components/GradientASCII";
+import DitherWave from "@/components/DitherWave";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import Projects from "@/components/Projects";
@@ -492,43 +492,15 @@ function Footer() {
 
 // ============ Main Portfolio Component ============
 export function Portfolio() {
-    // Dim the ASCII background as the visitor scrolls past the hero so section content stays readable
-    const { scrollY } = useScroll();
-    const dimOpacity = useTransform(scrollY, [0, 700], [0, 0.6]);
-
     return (
         <div className="flex w-full flex-col min-h-screen bg-black relative">
-            {/* ASCII Gradient Background */}
-            <div className="fixed inset-0 z-0" aria-hidden="true">
-                <GradientASCII
-                    colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
-                    shape="horizon"
-                    characters=" =+xX0S8#@"
-                    cellSize={18}
-                    density={0.8}
-                    glyphOpacity={0.85}
-                    glow={0.2}
-                    depthOfField={0}
-                    flicker={0.2}
-                    softness={0.5}
-                    scale={1}
-                    flow={0.5}
-                    speed={1}
-                    gradientOpacity={0.9}
-                    grain={0.08}
-                    variation={0}
-                    mouseInteraction
-                    scrambleRadius={0.1}
-                    clickEffect="wave"
-                    intro
-                    lightMode={false}
-                    fontFamily="'JetBrains Mono', ui-monospace, monospace"
-                    dpr={1.5}
-                />
-                {/* Readability overlays */}
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(0,0,0,0.55)_0%,_rgba(0,0,0,0.15)_55%,_transparent_100%)]" />
-                <div className="pointer-events-none absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-black/80 to-transparent" />
-                <motion.div className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: dimOpacity }} />
+            {/* Dither wave + boat background, scrolls away with the hero */}
+            <div
+                className="absolute inset-x-0 top-0 h-[calc(100svh+100px)] z-0"
+                aria-hidden="true"
+                style={{ "--dh-bg": "#000", "--dh-accent": "#1e3fd8" } as CSSProperties}
+            >
+                <DitherWave />
             </div>
 
             {/* Content */}
