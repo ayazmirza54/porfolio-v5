@@ -473,17 +473,24 @@ function TechStackSection() {
 // ============ Footer ============
 function Footer() {
     return (
-        <footer className="border-t border-white/10 bg-black/60">
-            <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <footer className="relative overflow-hidden pt-[520px]">
+            <div
+                className="absolute inset-0"
+                aria-hidden="true"
+                style={{ "--dh-bg": "#000", "--dh-accent": "#1e3fd8" } as CSSProperties}
+            >
+                <DitherWave flipped />
+            </div>
+            <div className="relative max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="flex items-center gap-3">
                     <span className="font-jersey text-3xl text-white">AM</span>
-                    <span className="font-mono text-xs text-white/40">{PERSONAL_INFO.footerText}</span>
+                    <span className="font-mono text-xs text-white/70">{PERSONAL_INFO.footerText}</span>
                 </div>
-                <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-xs text-white/50">
+                <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-xs text-white/75">
                     {NAV_LINKS.map((link) => (
                         <a key={link.href} href={link.href} className="hover:text-white transition-colors">{link.label}</a>
                     ))}
-                    <a href="#hero" className="text-accent hover:text-white transition-colors">Back to top ↑</a>
+                    <a href="#hero" className="text-accent-soft hover:text-white transition-colors">Back to top ↑</a>
                 </nav>
             </div>
         </footer>

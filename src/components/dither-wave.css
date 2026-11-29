@@ -40,6 +40,14 @@
   animation-duration: 9s;
   animation-delay: -3s;
 }
+.dh-wave--flipped {
+  background: var(--dh-bg, #fff);
+}
+.dh-wave--flipped .dh-wave-art {
+  top: auto;
+  bottom: 0;
+  transform: rotate(180deg);
+}
 @media (prefers-reduced-motion: reduce) {
   .dh-wave-tide { animation: none; }
 }

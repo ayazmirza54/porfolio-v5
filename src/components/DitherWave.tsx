@@ -5,9 +5,10 @@ const FOAM = "M-200 -60H1480V282C1380 247 1150 232 1040 282C960 322 940 362 860 
 const SOLID = "M-200 -60H1480V140C1380 105 1150 90 1040 140C960 180 940 220 860 240C700 285 560 290 420 250C280 210 120 190 -200 230Z";
 
 // Free "Dither Wave" design from designs.here, plus the homepage's pixel boat
-export default function DitherWave() {
+// flipped: rotated 180° to rise from the bottom of a footer, without the boat (as on designs.here)
+export default function DitherWave({ flipped = false }: { flipped?: boolean }) {
   return (
-    <div className="dh-wave">
+    <div className={flipped ? "dh-wave dh-wave--flipped" : "dh-wave"}>
       <svg className="dh-wave-art" viewBox="0 0 1280 620" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="dhw-sea" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse">
@@ -51,26 +52,28 @@ export default function DitherWave() {
           <path className="dh-wave-tide" filter="url(#dhw-soft)" fill="url(#dhw-sea)" d={SOLID} />
         </g>
         {/* Pixel boat sailing the wave crest (shifted -70 because this wave sits at y=100, the homepage's at 170) */}
-        <g transform="translate(0 -70)">
-          <g>
-            <animateMotion dur="32s" begin="-19s" repeatCount="indefinite" rotate="auto" path="M-200 462C120 422 280 442 420 482C560 522 700 517 860 472C940 452 960 412 1040 372C1150 322 1380 337 1480 372" />
-            <g transform="translate(-24 -39) scale(3)" shapeRendering="crispEdges">
-              <g fill="#fff">
-                {[[8,2,1],[8,3,2],[8,4,3],[8,5,4],[8,6,5],[8,7,5],[8,8,6]].map(([x,y,w]) => <rect key={y} x={x} y={y} width={w} height={1} />)}
-              </g>
-              <g fill="#cfdcff">
-                {[[6,4,1],[5,5,2],[4,6,3],[3,7,4],[2,8,5]].map(([x,y,w]) => <rect key={y} x={x} y={y} width={w} height={1} />)}
-              </g>
-              <g fill="#cfdcff">
-                <rect x={8} y={0} width={2} height={1} />
-                <rect x={7} y={0} width={1} height={10} />
-                <rect x={1} y={10} width={14} height={1} />
-                <rect x={2} y={11} width={12} height={1} />
-                <rect x={3} y={12} width={10} height={1} />
+        {!flipped && (
+          <g transform="translate(0 -70)">
+            <g>
+              <animateMotion dur="32s" begin="-19s" repeatCount="indefinite" rotate="auto" path="M-200 462C120 422 280 442 420 482C560 522 700 517 860 472C940 452 960 412 1040 372C1150 322 1380 337 1480 372" />
+              <g transform="translate(-24 -39) scale(3)" shapeRendering="crispEdges">
+                <g fill="#fff">
+                  {[[8,2,1],[8,3,2],[8,4,3],[8,5,4],[8,6,5],[8,7,5],[8,8,6]].map(([x,y,w]) => <rect key={y} x={x} y={y} width={w} height={1} />)}
+                </g>
+                <g fill="#cfdcff">
+                  {[[6,4,1],[5,5,2],[4,6,3],[3,7,4],[2,8,5]].map(([x,y,w]) => <rect key={y} x={x} y={y} width={w} height={1} />)}
+                </g>
+                <g fill="#cfdcff">
+                  <rect x={8} y={0} width={2} height={1} />
+                  <rect x={7} y={0} width={1} height={10} />
+                  <rect x={1} y={10} width={14} height={1} />
+                  <rect x={2} y={11} width={12} height={1} />
+                  <rect x={3} y={12} width={10} height={1} />
+                </g>
               </g>
             </g>
           </g>
-        </g>
+        )}
       </svg>
     </div>
   );
