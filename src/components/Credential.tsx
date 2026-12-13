@@ -53,6 +53,7 @@ export default function Credential({ cert }: { cert: Certificate }) {
         <button
           type="button"
           className="interactive badge-control"
+          data-sfx="flip"
           aria-label={action + " for " + cert.name}
           onClick={() => setFlipped(!flipped)}
         >

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -32,6 +32,37 @@ import {
   allProjects,
   BLOGS,
 } from "./constants";
+import { isEnabled, setEnabled, sfx, subscribe, unlock } from "./sfx";
+import { wireInteractions } from "./interactions";
+
+// Server snapshot is "on" so the prerendered markup matches hydration
+function SoundToggle() {
+  const on = useSyncExternalStore(subscribe, isEnabled, () => true);
+  return (
+    <button
+      type="button"
+      className="sound interactive"
+      data-sfx="none"
+      aria-pressed={on}
+      aria-label="Sound effects"
+      title={on ? "Mute sound effects" : "Turn on sound effects"}
+      onClick={() => {
+        setEnabled(!on);
+        if (!on) {
+          unlock();
+          sfx.coin();
+        }
+      }}
+    >
+      <span className={on ? "bars on" : "bars"} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+    </button>
+  );
+}
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -95,9 +126,12 @@ function Header() {
             </a>
           ))}
         </nav>
-        <a className="talk" href="#contact" onClick={() => setOpen(false)}>
-          Let’s talk <ArrowUpRight size={17} />
-        </a>
+        <div className="end">
+          <SoundToggle />
+          <a className="talk" href="#contact" onClick={() => setOpen(false)}>
+            Let’s talk <ArrowUpRight size={17} />
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -140,6 +174,79 @@ const stats = [
     href: "#achievements",
   },
 ];
+// Letters drop in one by one; hovering or tapping one plays a note, so a sweep plays a tune
+function Name() {
+  let i = 0;
+  return (
+    <h1 aria-label={profile.name}>
+      {profile.name.split(" ").map((word, w) => (
+        <Fragment key={word}>
+          {w > 0 && " "}
+          <span className="word" aria-hidden="true">
+            {[...word].map((char) => {
+              const n = i++;
+              return (
+                <span key={n} data-note={n} style={{ "--i": n } as CSSProperties}>
+                  {char}
+                </span>
+              );
+            })}
+          </span>
+        </Fragment>
+      ))}
+    </h1>
+  );
+}
+
+const lines = [
+  "Hey, I’m Ayaz! Click me again.",
+  "Pipelines are green. Chai time.",
+  "SELECT * FROM ideas WHERE fun = 1;",
+  "Pengu handles the code reviews.",
+  "Nightly batch done. Nobody got paged.",
+  "Psst… the résumé button works.",
+  "Building something with data? Let’s talk.",
+];
+
+// Pixel-art me on the lakeshore. Says hello once, then a new line on every click.
+function Avatar() {
+  const [talk, setTalk] = useState<{ i: number; n: number } | null>(null);
+  const next = useRef(1);
+  useEffect(() => {
+    const timer = setTimeout(() => setTalk((t) => t ?? { i: 0, n: 0 }), 1600);
+    return () => clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (!talk) return;
+    const timer = setTimeout(() => setTalk(null), 4500);
+    return () => clearTimeout(timer);
+  }, [talk]);
+  return (
+    <div className="ayaz">
+      {talk && (
+        <span key={talk.n} className="bubble" aria-hidden="true">
+          {lines[talk.i]}
+        </span>
+      )}
+      <button
+        type="button"
+        data-sfx="none"
+        aria-label="Pixel-art Ayaz. Click to hear what he says"
+        onClick={() => {
+          const i = next.current++ % lines.length;
+          setTalk({ i, n: next.current });
+          sfx.talk(lines[i]);
+        }}
+      >
+        <img key={talk?.n ?? 0} src="/ayaz.png" alt="" width="50" height="117" />
+      </button>
+      <span className="sr" role="status">
+        {talk ? lines[talk.i] : ""}
+      </span>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <>
@@ -149,11 +256,14 @@ function Hero() {
           <i />
           <i />
         </div>
+        <div className="cast">
+          <Avatar />
+        </div>
         <div className="wrap intro">
           <div className="hello">
             <span aria-hidden="true">&gt;_</span> Hello, I’m
           </div>
-          <h1>{profile.name}</h1>
+          <Name />
           <p className="role">
             Data Engineer
             <span aria-hidden="true" />
@@ -292,7 +402,7 @@ function Contact() {
           <Mail />
           {profile.email}
         </a>
-        <button className="interactive" aria-label="Copy email address" onClick={copy}>
+        <button className="interactive" aria-label="Copy email address" data-sfx="coin" onClick={copy}>
           {message === "Copied" ? <Check /> : <Copy />}
         </button>
       </div>
@@ -308,6 +418,7 @@ function Contact() {
   );
 }
 export default function App() {
+  useEffect(wireInteractions, []);
   return (
     <>
       <a className="skip" href="#main">
