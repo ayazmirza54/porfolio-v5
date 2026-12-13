@@ -1,15 +1,8 @@
 @import "@fontsource/jersey-10/latin-400.css";
 @font-face {
-  font-family: Inter;
-  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: JetBrains;
-  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
-    format("woff2");
-  font-weight: 100 800;
+  font-family: "OpenMono Kinky";
+  src: url("/fonts/openmono-kinky-regular.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -21,12 +14,10 @@
   --muted: #b2c0d9;
   --blue: #77cdff;
   --pixel: "Jersey 10", monospace;
-  --mono: JetBrains, monospace;
+  --mono: "OpenMono Kinky", ui-monospace, monospace;
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.6 Inter,
-    sans-serif;
+  font: 16px/1.6 var(--mono);
   scroll-behavior: smooth;
   scroll-padding-top: 74px;
   color-scheme: dark;
@@ -55,7 +46,7 @@ h2 {
   margin-bottom: 32px;
 }
 h3 {
-  font-size: 1.19rem;
+  font-size: 1.13rem;
   letter-spacing: -0.035em;
   line-height: 1.4;
 }
@@ -265,19 +256,6 @@ nav a {
 .intro {
   padding-block: 64px;
 }
-.hello,
-.role,
-.meta span,
-.filters button,
-.small,
-.basis,
-.job > div:first-child,
-.post span,
-footer,
-.tags,
-.stats span {
-  font-family: var(--mono);
-}
 .hello {
   font-size: 1.09rem;
   color: #dae7ff;
@@ -311,8 +289,8 @@ h1 {
   }
 }
 .lead {
-  font-size: clamp(17px, 1.36vw, 21px);
-  max-width: 26em;
+  font-size: clamp(16px, 1.25vw, 19px);
+  max-width: 27em;
   line-height: 1.65;
   margin-top: 18px;
   color: #c0cee6;

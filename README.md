@@ -4,7 +4,7 @@
 
 ![Ayaz Mirza and Pengu at a moonlit lake](public/og.jpg)
 
-React, TypeScript and Vite. The production build includes pre-rendered HTML, local fonts, an original pixel landscape and a searchable project archive. The hero, featured projects, job history, impact calculations, credentials, writing and contact links work without JavaScript.
+React, TypeScript and Vite. The production build includes pre-rendered HTML, OpenMono Kinky body text, Jersey 10 headings, an original pixel landscape and a searchable project archive. The hero, featured projects, job history, impact calculations, credentials, writing and contact links work without JavaScript.
 
 ## Local development
 
