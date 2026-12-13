@@ -1253,8 +1253,11 @@ details[open] > p {
   container-type: size;
   --s: max(100cqw / 600, 100cqh / 280);
 }
-.ayaz {
+.character {
   position: absolute;
+  pointer-events: auto;
+}
+.ayaz {
   /* Feet on the bank at scene (528, 216); never pushed off the right edge */
   left: min(
     calc((100cqw - 600 * var(--s)) * var(--px) + 528 * var(--s)),
@@ -1262,26 +1265,70 @@ details[open] > p {
   );
   top: calc((100cqh - 280 * var(--s)) * var(--py) + 99 * var(--s));
   width: calc(50 * var(--s));
-  pointer-events: auto;
 }
-.ayaz button {
+/* Pengu's sprites are cut from the scene at (457, 157), 70x59 scene pixels */
+.pengu {
+  left: calc((100cqw - 600 * var(--s)) * var(--px) + 457 * var(--s));
+  top: calc((100cqh - 280 * var(--s)) * var(--py) + 157 * var(--s));
+  width: calc(70 * var(--s));
+}
+.character button {
   display: block;
   width: 100%;
   transition: transform 0.2s steps(2);
 }
-.ayaz button:hover {
+.character button:hover {
   transform: translateY(calc(-2 * var(--s)));
 }
-.ayaz img {
+.character .art {
+  display: block;
+  position: relative;
+  animation: hop 0.4s steps(4) backwards;
+}
+.character img {
   display: block;
   width: 100%;
   height: auto;
   image-rendering: pixelated;
+}
+.ayaz img {
   /* Moonlit rim so the dark jacket reads against the trees */
   filter: drop-shadow(0 0 calc(1.5 * var(--s)) #77cdff80);
-  animation:
-    hop 0.4s steps(4) backwards,
-    breathe 2.6s steps(1) 0.4s infinite;
+  animation: breathe 2.6s steps(1) 0.4s infinite;
+}
+/* Pengu types: his body bobs a pixel, he blinks, and the cursor on his screen blinks */
+.pengu-body {
+  display: block;
+  animation: breathe 0.5s steps(1) infinite;
+}
+.pengu-laptop,
+.pengu .eye,
+.pengu .cursor {
+  position: absolute;
+}
+.pengu-laptop {
+  inset: 0;
+}
+.pengu .eye {
+  top: calc(30 * var(--s));
+  left: calc(34 * var(--s));
+  width: calc(4 * var(--s));
+  height: calc(4 * var(--s));
+  background: #e8fbff;
+  opacity: 0;
+  animation: wink 4.2s steps(1) infinite;
+}
+.pengu .eye + .eye {
+  left: calc(46 * var(--s));
+}
+.pengu .cursor {
+  top: calc(48 * var(--s));
+  left: calc(18 * var(--s));
+  width: calc(5 * var(--s));
+  height: var(--s);
+  background: #aeebff;
+  box-shadow: 0 0 calc(2 * var(--s)) #77cdff;
+  animation: blink 1s steps(2) infinite;
 }
 @keyframes hop {
   40% {
@@ -1291,6 +1338,14 @@ details[open] > p {
 @keyframes breathe {
   50% {
     transform: translateY(var(--s));
+  }
+}
+@keyframes wink {
+  94% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0;
   }
 }
 .bubble {

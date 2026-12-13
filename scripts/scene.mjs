@@ -260,7 +260,22 @@ for (let i = 0; i < 45; i++) {
   halo(x, y, 5, 0x508aff, 0.5);
   box(x, y, 1, 1, 0x8ae6ff);
 }
-// Pengu and his laptop
+// Pengu and his laptop are drawn on a blank layer and saved as their own sprites,
+// so the page can animate him typing. 0xffffffff never occurs as a 24-bit colour.
+const [spriteX, spriteY, spriteW, spriteH] = [457, 157, 70, 59];
+function lift(file, draw) {
+  const backdrop = pixels.slice();
+  pixels.fill(0xffffffff);
+  draw();
+  const png = new PNG({ width: spriteW, height: spriteH });
+  for (let j = 0; j < spriteH; j++)
+    for (let i = 0; i < spriteW; i++) {
+      const c = pixels[(spriteY + j) * width + spriteX + i];
+      if (c !== 0xffffffff) png.data.set([c >> 16, (c >> 8) & 255, c & 255, 255], (j * spriteW + i) * 4);
+    }
+  pixels.set(backdrop);
+  writeFileSync("public/" + file, PNG.sync.write(png));
+}
 const palette = {
   k: 0x030921,
   p: 0x47238c,
@@ -303,24 +318,28 @@ const sprite = [
   "        kooookkkkkkoooook",
   "        kkkkk     kkkkkk",
 ];
-sprite.forEach((row, j) =>
-  [...row].forEach((p, i) => {
-    if (palette[p]) box(467 + i * 2, 157 + j * 2, 2, 2, palette[p]);
-  }),
+lift("pengu.png", () =>
+  sprite.forEach((row, j) =>
+    [...row].forEach((p, i) => {
+      if (palette[p]) box(467 + i * 2, 157 + j * 2, 2, 2, palette[p]);
+    }),
+  ),
 );
+// The screen glow stays painted on the ground; the blinking cursor is drawn by CSS
 halo(480, 204, 36, 0x40caff, 0.3);
-for (let j = 0; j < 17; j++) {
-  const x = 457 + Math.floor(j / 3);
-  box(x, 196 + j, 31, 1, 0x030b28);
-  if (j > 0) box(x + 2, 196 + j, 27, 1, j === 1 ? 0x9feaff : 0x305490);
-}
-box(462, 212, 43, 3, 0x091430);
-box(462, 212, 41, 1, 0x83caff);
-for (let i = 0; i < 3; i++) {
-  box(470 + i, 201 + i, 2, 1, 0xaeebff);
-  box(470 + i, 205 - i, 2, 1, 0xaeebff);
-}
-box(475, 205, 5, 1, 0xaeebff);
+lift("pengu-laptop.png", () => {
+  for (let j = 0; j < 17; j++) {
+    const x = 457 + Math.floor(j / 3);
+    box(x, 196 + j, 31, 1, 0x030b28);
+    if (j > 0) box(x + 2, 196 + j, 27, 1, j === 1 ? 0x9feaff : 0x305490);
+  }
+  box(462, 212, 43, 3, 0x091430);
+  box(462, 212, 41, 1, 0x83caff);
+  for (let i = 0; i < 3; i++) {
+    box(470 + i, 201 + i, 2, 1, 0xaeebff);
+    box(470 + i, 205 - i, 2, 1, 0xaeebff);
+  }
+});
 for (let i = 0; i < pixels.length; i++) {
   const c = pixels[i];
   image.data.set([c >> 16, (c >> 8) & 255, c & 255, 255], i * 4);

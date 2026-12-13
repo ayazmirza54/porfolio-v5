@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -198,31 +198,33 @@ function Name() {
   );
 }
 
-const lines = [
-  "Hey, I’m Ayaz! Click me again.",
-  "Pipelines are green. Chai time.",
-  "SELECT * FROM ideas WHERE fun = 1;",
-  "Pengu handles the code reviews.",
-  "Nightly batch done. Nobody got paged.",
-  "Psst… the résumé button works.",
-  "Building something with data? Let’s talk.",
-];
-
-// Pixel-art me on the lakeshore. Says hello once, then a new line on every click.
-function Avatar() {
+// Characters in the scene. Each greets once, then says its next line on every click.
+function Character({
+  name,
+  label,
+  lines,
+  greetAt,
+  children,
+}: {
+  name: string;
+  label: string;
+  lines: string[];
+  greetAt: number;
+  children: ReactNode;
+}) {
   const [talk, setTalk] = useState<{ i: number; n: number } | null>(null);
   const next = useRef(1);
   useEffect(() => {
-    const timer = setTimeout(() => setTalk((t) => t ?? { i: 0, n: 0 }), 1600);
+    const timer = setTimeout(() => setTalk((t) => t ?? { i: 0, n: 0 }), greetAt);
     return () => clearTimeout(timer);
-  }, []);
+  }, [greetAt]);
   useEffect(() => {
     if (!talk) return;
     const timer = setTimeout(() => setTalk(null), 4500);
     return () => clearTimeout(timer);
   }, [talk]);
   return (
-    <div className="ayaz">
+    <div className={"character " + name}>
       {talk && (
         <span key={talk.n} className="bubble" aria-hidden="true">
           {lines[talk.i]}
@@ -231,18 +233,62 @@ function Avatar() {
       <button
         type="button"
         data-sfx="none"
-        aria-label="Pixel-art Ayaz. Click to hear what he says"
+        aria-label={label}
         onClick={() => {
           const i = next.current++ % lines.length;
           setTalk({ i, n: next.current });
           sfx.talk(lines[i]);
         }}
       >
-        <img key={talk?.n ?? 0} src="/ayaz.png" alt="" width="50" height="117" />
+        {/* Remounting on each line replays the hop */}
+        <span key={talk?.n ?? 0} className="art">
+          {children}
+        </span>
       </button>
       <span className="sr" role="status">
         {talk ? lines[talk.i] : ""}
       </span>
+    </div>
+  );
+}
+
+const ayazLines = [
+  "Hey, I’m Ayaz! Click me again.",
+  "Pipelines are green. Chai time.",
+  "SELECT * FROM ideas WHERE fun = 1;",
+  "Pengu handles the code reviews.",
+  "Nightly batch done. Nobody got paged.",
+  "Psst… the résumé button works.",
+  "Building something with data? Let’s talk.",
+];
+const penguLines = [
+  "I’m Pengu, Ayaz’s AI agent pet. I run Codex and Claude for him.",
+  "> codex: fixing that flaky test…",
+  "> claude: reviewing the PR. Looks good!",
+  "Codex writes it, Claude reviews it, I take the credit.",
+  "Agents are busy. Ayaz is on a chai break.",
+];
+
+function Cast() {
+  return (
+    <div className="cast">
+      <Character
+        name="pengu"
+        label="Pengu, Ayaz’s AI agent pet who runs Codex and Claude. Click to hear him"
+        lines={penguLines}
+        greetAt={6500}
+      >
+        <span className="pengu-body">
+          <img src="/pengu.png" alt="" width="70" height="59" />
+          <i className="eye" />
+          <i className="eye" />
+        </span>
+        <img className="pengu-laptop" src="/pengu-laptop.png" alt="" width="70" height="59" />
+        <i className="cursor" />
+      </Character>
+      <Character name="ayaz" label="Pixel-art Ayaz. Click to hear what he says" lines={ayazLines} greetAt={1600}>
+        <img src="/ayaz.png" alt="" width="50" height="117" />
+      </Character>
     </div>
   );
 }
@@ -270,9 +316,7 @@ function Hero() {
             />
           ))}
         </div>
-        <div className="cast">
-          <Avatar />
-        </div>
+        <Cast />
         <div className="wrap intro">
           <div className="hello">
             <span aria-hidden="true">&gt;_</span> Hello, I’m
