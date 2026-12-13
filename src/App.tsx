@@ -387,13 +387,13 @@ function About() {
       <div>
         <h2>About me</h2>
         <p>
-          I’m a data engineer from Lucknow, India. I’ve spent seven years at Wipro building Ab Initio
-          pipelines, first for a telecom provider and now on AWS for a UK bank.
+          I’m a Senior Consultant at Wipro, based in Lucknow. I started in telecom in 2019, building and
+          supporting Ab Initio jobs. In late 2025 I joined a banking client’s platform team, where I run Ab
+          Initio on AWS.
         </p>
         <p>
-          Outside client work, I build things to learn: AI web apps, developer tools and games, mostly with
-          Python, React and Google Cloud. I write about what I figure out on DEV, Medium and Hashnode, and
-          I’d like to spend more of my time mentoring engineers who are just starting out.
+          I’ve led a team and built scripts to restart jobs, automate morning checks and warn upstream teams
+          when files arrive late. On weekends I build open-source tools and write about engineering.
         </p>
       </div>
       <TechStack />
