@@ -1,329 +1,328 @@
-import awsIcon from "@/assets/aws.svg";
-import azureIcon from "@/assets/azure.svg";
-import gcpIcon from "@/assets/gcp.svg";
-import ec2Icon from "@/assets/ec2.svg";
-import lambdaIcon from "@/assets/lambda.svg";
-import cloudwatchIcon from "@/assets/cloudwatch.svg";
-import redshiftIcon from "@/assets/redshift.svg";
-import shellIcon from "@/assets/shell.png";
-// ============ Personal Information ============
-export const PERSONAL_INFO = {
-    name: "Ayaz Mirza",
-    initials: "AM",
-    title: "Senior Consultant",
-    tagline: "👋 Welcome to my portfolio",
-    bio: "Senior Consultant at Wipro with 6+ years of experience in ETL development using Ab Initio ETL tool. Experienced in working with cloud providers like AWS, Azure and GCP.",
-    aboutDescription: "Data Engineer with 6+ years of experience in designing, building, and optimizing high-volume ETL pipelines using Ab Initio and SQL. Skilled in automation with Shell scripting and Ansible, data visualization with Power BI, and leveraging Google Cloud Platform (GCP) & AWS for scalable cloud based solutions. Strong background in troubleshooting performance issues, ensuring data quality, and delivering efficient, reliable data workflows.",
-    location: "Lucknow, India",
-    locationFull: "Data Engineer from Lucknow, India",
-    email: "ayazmirza54@gmail.com",
-    phone: "+91 9889017774",
-    resumeUrl: "/AyazMirzaResume.pdf",
-    resumeDownloadName: "Ayaz_Resume.pdf",
-    footerText: "© 2026 Ayaz Mirza. Built with ✨ & ❤️",
+export const profile = {
+  name: "Ayaz Mirza",
+  email: "ayazmirza54@gmail.com",
+  phone: "+91 9889017774",
+  location: "Lucknow, India",
+  resume: "/AyazMirzaResume.pdf",
+  github: "https://github.com/ayazmirza54",
+  linkedin: "https://www.linkedin.com/in/ayazmirza54",
+  badges: "https://www.credly.com/users/ayaz-mirza.3ac59e39",
 };
 
-// ============ Navigation Links ============
-export const NAV_LINKS = [
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#work-experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Blogs", href: "#blogs" },
-    { label: "Contact", href: "#contact" },
+export const nav = [
+  ["about", "About"],
+  ["projects", "Projects"],
+  ["work-experience", "Experience"],
+  ["impact", "Impact"],
+  ["achievements", "Achievements"],
+  ["blogs", "Writing"],
+] as const;
+
+export const experience = [
+  {
+    dates: "Nov 2025 – Present",
+    company: "Wipro",
+    role: "Senior Consultant · Banking",
+    description:
+      "I run the Ab Initio platform on AWS for a UK bank. I monitor batch runs in Control Center, manage access in Metadata Hub and promote tested Redshift changes to production.",
+  },
+  {
+    dates: "Nov 2019 – Oct 2025",
+    company: "Wipro",
+    role: "Data Engineering · Telecom",
+    description:
+      "I built and scheduled Ab Initio pipelines for an Indonesian telecom provider. I used Splunk and Grafana to trace failed campaign deliveries and automated recovery for recurring job failures with Shell and Ansible.",
+  },
+  {
+    dates: "Jun 2019 – Oct 2019",
+    company: "Cosmo Info Solutions",
+    role: "Frontend Developer",
+    description:
+      "I built responsive landing pages with React, JavaScript and CSS, testing layouts across mobile and desktop browsers.",
+  },
 ];
 
-// ============ Social Links ============
-export const SOCIAL_LINKS = [
-    {
-        platform: "LinkedIn",
-        link: "https://www.linkedin.com/in/ayazmirza54",
-        username: "ayazmirza54",
-    },
-    {
-        platform: "Github",
-        link: "https://github.com/ayazmirza54",
-        username: "ayazmirza54",
-    },
-    {
-        platform: "Twitter",
-        link: "https://twitter.com/ayazmirza54",
-        username: "ayazmirza54",
-    },
-    {
-        platform: "Dev.to",
-        link: "https://dev.to/ayazmirza54",
-        username: "ayazmirza54",
-    },
+export const toolkit = [
+  ["Data engineering", "Ab Initio, SQL, PostgreSQL, Redshift, Power BI"],
+  ["Cloud & automation", "AWS, Google Cloud, Python, Bash, Ansible, Docker"],
+  ["Monitoring", "Control Center, Splunk, Grafana, CloudWatch, Datadog"],
+  ["Web & tooling", "TypeScript, React, FastAPI, GitHub Actions"],
 ];
 
-// ============ Stats ============
-export const STATS = [
-    { label: "Years Experience", value: "6+" },
-    { label: "Projects Completed", value: "13+" },
-    { label: "Technologies", value: "15+" },
-    { label: "Happy Clients", value: "2+" },
+// Estimates from the time spent per manual run and the monthly frequency.
+export const automations = [
+  {
+    name: "Server health checks",
+    runs: 30,
+    minutes: 40,
+    detail:
+      "A script gathers EC2, Control Center, Datadog and CloudWatch checks and posts a morning summary to Teams.",
+  },
+  {
+    name: "Server monitoring",
+    runs: 60,
+    minutes: 10,
+    detail:
+      "Threshold alerts flag high CPU, memory or disk use so the team can skip twice-daily manual checks.",
+  },
+  {
+    name: "Missing-file alerts",
+    runs: 30,
+    minutes: 15,
+    detail: "When a source file misses its cutoff, the owner gets an alert before the batch starts.",
+  },
+  {
+    name: "Ab Initio job recovery",
+    runs: 12,
+    minutes: 25,
+    detail:
+      "Shell and Ansible restart jobs after known failures and send the relevant log line to the owner.",
+  },
+  {
+    name: "EC2 and S3 backups",
+    runs: 4,
+    minutes: 60,
+    detail: "Scheduled EC2 snapshots and S3 syncs notify the team if a backup fails.",
+  },
+].map((task) => ({ ...task, hours: (task.minutes * task.runs * 12) / 60 }));
+export const annualHours = automations.reduce((sum, task) => sum + task.hours, 0);
+
+export const credentials = [
+  {
+    name: "Gemini Agent Development",
+    level: "Google Cloud Partner Specialist",
+    issued: "Aug 2026",
+    expires: "Feb 2027",
+    id: "70568b01-d8b0-4b96-a649-4593790a60ad",
+  },
+  {
+    name: "Associate Cloud Engineer",
+    level: "Google Cloud Certified",
+    issued: "Dec 2025",
+    expires: "Dec 2028",
+    id: "0feeccc5-597a-4f76-8975-a717592d4ee1",
+  },
 ];
 
-// ============ Tech Stack ============
-export const TECH_STACK = {
-    Languages: [
-        { name: "JavaScript", icon: "⚡" },
-        { name: "HTML5", icon: "🌐" },
-        { name: "CSS3", icon: "🎨" },
-        { name: "Markdown", icon: "📝" },
-        { name: "Shell Script", icon: "", svgIcon: shellIcon },
-        { name: "C++", icon: "⚙️" },
-        { name: "C", icon: "🔧" },
-    ],
-    "Frameworks & Libraries": [
-        { name: "React", icon: "⚛️" },
-        { name: "React Router", icon: "🛣️" },
-        { name: "Express.js", icon: "🚂" },
-        { name: "Node.js", icon: "📦" },
-        { name: "TailwindCSS", icon: "💨" },
-        { name: "Bootstrap", icon: "🅱️" },
-    ],
-    Databases: [
-        { name: "MySQL", icon: "🗄️" },
-        { name: "PostgreSQL", icon: "🐘" },
-    ],
-    "Tools & Platforms": [
-        { name: "Canva", icon: "🎨" },
-        { name: "Figma", icon: "🎯" },
-        { name: "Ansible", icon: "🔄" },
-        { name: "Notion", icon: "📓" },
-        { name: "Git", icon: "🔄" },
-        { name: "Ab Initio ETL", icon: "🏭" },
-        { name: "Power BI", icon: "📊" },
-        { name: "Grafana", icon: "📈" },
-        { name: "Gemini AI", icon: "🤖" },
-        { name: "Claude AI", icon: "🤖" },
-        { name: "ChatGPT", icon: "🤖" },
-    ],
-    "Cloud Technologies & Certifications": [
-        { name: "AWS", icon: "", svgIcon: awsIcon },
-        { name: "Azure", icon: "", svgIcon: azureIcon },
-        { name: "GCP", icon: "", svgIcon: gcpIcon },
-        { name: "AWS EC2", icon: "", svgIcon: ec2Icon },
-        { name: "AWS Lambda", icon: "", svgIcon: lambdaIcon },
-        { name: "CloudWatch", icon: "", svgIcon: cloudwatchIcon },
-        { name: "Redshift", icon: "", svgIcon: redshiftIcon },
-        { name: "Docker", icon: "🐳" },
-    ],
+export type Project = {
+  title: string;
+  description: string;
+  technologies?: string[];
+  githubLink: string | null;
+  liveLink: string | null;
+  image?: string | null;
 };
+function repo(
+  title: string,
+  slug: string,
+  description: string,
+  technologies: string[],
+  liveLink: string | null = null,
+): Project {
+  return { title, description, technologies, githubLink: profile.github + "/" + slug, liveLink };
+}
+const openitio = repo(
+  "Openitio",
+  "openitio",
+  "Draw ETL pipelines on a canvas, run partitions in parallel and restart failed jobs from checkpoints.",
+  ["Python", "SQLite", "Excalidraw"],
+);
+const factory = repo(
+  "Factory OS · Night Watch",
+  "factory-os-the-night-watch",
+  "A simulated on-call shift where engineers triage pipeline failures and approve fixes by voice in Hindi or English.",
+  ["Gemini", "Voice AI", "ETL"],
+  "https://factory-os-night-watch.vercel.app/",
+);
+const pixelbench = repo(
+  "PixelBench",
+  "pixelbench",
+  "Test how well AI models turn screenshots into working interfaces across 22 public challenges.",
+  ["Chromium", "Vision AI", "SSIM"],
+);
+const unlinux = repo(
+  "unlinux",
+  "unlinux",
+  "Run ARM64 Linux programs on an x86-64 machine with a CPU interpreter and system call emulator.",
+  ["Rust", "Linux", "ARM64"],
+);
+const gamepad = repo(
+  "GamepadMouse",
+  "gamepadmouse",
+  "Navigate Windows with a game controller and dictate instructions to coding agents.",
+  ["Windows", "Gamepad", "Voice"],
+);
+const automate = repo(
+  "Engineer & Automate Anything",
+  "engineer-and-automate-anything",
+  "Two reusable agent skills for planning software changes and turning recurring tasks into tested workflows.",
+  ["Codex", "Markdown", "Automation"],
+);
+const manuals = repo(
+  "Open Manuals",
+  "manuals",
+  "Offline reference guides for Linux commands, SQL queries and AWS services.",
+  ["Linux", "AWS", "SQL"],
+  "https://openmanuals.vercel.app/",
+);
+const echofy = repo("Echofy", "echofy", "Dictate text locally on Windows.", ["Windows", "Dictation"]);
+const buy = repo(
+  "BuySense",
+  "buysense",
+  "Compare marketplace prices, specifications and review summaries from a product link.",
+  ["React", "FastAPI", "AI"],
+);
 
-// ============ Work Experience ============
-export const WORK_EXPERIENCE = [
-    {
-        title: "Data Engineer (Platform Team)",
-        company: "Wipro Limited — Aldermore Bank",
-        status: "Current",
-        duration: "Nov 2025 - Present",
-        location: "Greater Noida, India",
-        responsibilities: [
-            "Transitioned into a UK-based financial services client (Aldermore Bank) as a Data Engineer on the Ab Initio Platform team, managing the group data platform end-to-end",
-            "Administered and maintained a hybrid infrastructure integrating AWS services (EC2, Redshift, CloudWatch) with core Ab Initio products including Control Center, GDE, Metadata Hub Portal, and Authorization Gateway",
-            "Monitored Ab Initio job execution on AWS infrastructure, proactively identifying and resolving pipeline failures to meet banking SLAs",
-            "Performed platform administration tasks including OS user provisioning and Ab Initio license key installation and management",
-            "Authored Redshift SQL scripts as part of the release management process to promote data artifacts and configurations from UAT to Production environments",
-        ],
-    },
-    {
-        title: "Senior Consultant",
-        company: "Wipro Limited — Indonesian Telecom Client",
-        status: "Completed",
-        duration: "Nov 2019 - Oct 2025",
-        location: "Greater Noida, India",
-        responsibilities: [
-            "Developed and optimized Ab Initio ETL pipelines using the Graphical Development Environment (GDE) to process large-scale telecom data and deliver actionable business insights",
-            "Designed and scheduled Ab Initio graphs and jobs through Control Center, ensuring reliable pipeline orchestration and SLA adherence",
-            "Built operational dashboards in Grafana to visualize key telecom metrics and support proactive monitoring",
-            "Automated Splunk log processing using Unix shell scripting, significantly reducing manual log analysis overhead",
-            "Implemented auto-restart scripts using Ansible and shell scripting to minimize downtime for critical Ab Initio jobs",
-            "Proficiently scripted Unix shell commands for ETL optimization, server metric monitoring, and operational automation",
-        ],
-    },
-    {
-        title: "Frontend Web Developer",
-        company: "Cosmo Infosolutions Pvt Ltd",
-        status: "Completed",
-        duration: "June 2019 - Oct 2019",
-        location: "Lucknow, India",
-        responsibilities: [
-            "Front-end developer skilled in HTML, CSS, JavaScript, and ReactJS",
-            "Experienced in designing landing pages that capture attention",
-            "Focuses on layouts that are visually appealing and easy to navigate",
-            "Designs responsive pages that work well on desktop and mobile",
-            "Attention to layout, color, and typography for polished appearance",
-            "Creates seamless and enjoyable experience for every user",
-        ],
-    },
-];
-
-// ============ Projects: Web/AI ============
-export const WEBDEV_AI_PROJECTS = [
-    {
-        id: 1,
-        title: "Draftbuddy",
-        description: "DraftBuddy — Your buddy for better drafts and send them over a teams message,a slack ping, an email or a linkedin post",
-        image: "p9",
-        liveLink: "https://draftbuddyy.vercel.app/",
-        githubLink: "https://github.com/ayazmirza54/draftbuddy/",
-    },
-    {
-        id: 2,
-        title: "Text to Content AI",
-        description: "Text to Content AI is an AI-powered tool that converts text into content. It uses the Gemini API to generate content based on the text input.",
-        image: "p1",
-        liveLink: "https://texttocontent.vercel.app/",
-        githubLink: "https://github.com/ayazmirza54/text-to-content-ai/",
-        technologies: ["Gemini API"],
-    },
-    {
-        id: 3,
-        title: "IntelliSketch",
-        description: "IntelliSketch is an AI-powered drawing app that uses Google Gemini API to interpret and solve mathematical sketches and graphical problems in real-time.",
-        image: "p2",
-        liveLink: "https://intellisketch.vercel.app/",
-        githubLink: "https://github.com/ayazmirza54/intellisketch/",
-        technologies: ["Gemini API"],
-    },
-    {
-        id: 4,
-        title: "Text/Code Utils.AI",
-        description: "Text and Code Utilities: AI-enhanced tool by Google Gemini, offering streamlined text analysis and code generation.",
-        image: "p3",
-        liveLink: "https://text-code-util-aiprod.vercel.app/",
-        githubLink: "https://github.com/ayazmirza54/text-code-util.aiprod/",
-    },
-    {
-        id: 5,
-        title: "Chat2PDF",
-        description: "AI-powered app for conversational PDF interaction using Gemini and LangChain.",
-        image: "p4",
-        liveLink: "https://chat2pdf-using-gemini.streamlit.app/",
-        githubLink: "https://github.com/ayazmirza54/chat2pdf-using-gemini",
-        technologies: ["Gemini API", "LangChain", "Streamlit"],
-    },
+const WEBDEV_AI_PROJECTS: Project[] = [
+  {
+    title: "DraftBuddy",
+    description: "Turn rough notes into a first draft for Teams, Slack, email or LinkedIn.",
+    image: "p9",
+    liveLink: "https://draftbuddyy.vercel.app/",
+    githubLink: "https://github.com/ayazmirza54/draftbuddy/",
+  },
+  {
+    title: "Text to Content AI",
+    description: "Generate a first draft from a short text prompt with Gemini.",
+    image: "p1",
+    liveLink: "https://texttocontent.vercel.app/",
+    githubLink: "https://github.com/ayazmirza54/text-to-content-ai/",
+    technologies: ["Gemini API"],
+  },
+  {
+    title: "IntelliSketch",
+    description:
+      "IntelliSketch is an AI-powered drawing app that uses Google Gemini API to interpret and solve mathematical sketches and graphical problems in real-time.",
+    image: "p2",
+    liveLink: "https://intellisketch.vercel.app/",
+    githubLink: "https://github.com/ayazmirza54/intellisketch/",
+    technologies: ["Gemini API"],
+  },
+  {
+    title: "Text/Code Utils.AI",
+    description:
+      "Text and Code Utilities: AI-enhanced tool by Google Gemini, offering streamlined text analysis and code generation.",
+    image: "p3",
+    liveLink: "https://text-code-util-aiprod.vercel.app/",
+    githubLink: "https://github.com/ayazmirza54/text-code-util.aiprod/",
+  },
+  {
+    title: "Chat2PDF",
+    description: "AI-powered app for conversational PDF interaction using Gemini and LangChain.",
+    image: "p4",
+    liveLink: "https://chat2pdf-using-gemini.streamlit.app/",
+    githubLink: "https://github.com/ayazmirza54/chat2pdf-using-gemini",
+    technologies: ["Gemini API", "LangChain", "Streamlit"],
+  },
 ];
 
 // ============ Projects: DevOps ============
-export const DEVOPS_PROJECTS = [
-    {
-        id: 6,
-        title: "UnixBot",
-        description: "UnixBot is a chatbot that can be used to chat about unix commands. It uses the Gemini API to generate responses.",
-        image: "p5",
-        liveLink: "https://unix-bot.streamlit.app/",
-        githubLink: "https://github.com/ayazmirza54/unixbot",
-        technologies: ["Gemini API", "Streamlit"],
-    },
-    {
-        id: 7,
-        title: "QuerySmith",
-        description: "QuerySmith is a chatbot that can be used to generate SQL queries. It uses the Gemini API to generate responses.",
-        image: "p6",
-        liveLink: "https://query-smith.streamlit.app/",
-        githubLink: "https://github.com/ayazmirza54/chat-with-db",
-        technologies: ["Gemini API", "SQL", "Streamlit"],
-    },
-    {
-        id: 8,
-        title: "EC2 Manager TUI",
-        description: "A CLI tool to manage EC2 instances. It uses the AWS SDK for Python to interact with the AWS API.",
-        image: "p7",
-        liveLink: null,
-        githubLink: "https://github.com/ayazmirza54/ec2-manager-tui",
-        technologies: ["Python", "AWS SDK", "EC2"],
-    },
-    {
-        id: 9,
-        title: "Keep Alive EC2 Script",
-        description: "This script keeps an EC2 instance alive by pinging it every 10 minutes.",
-        image: "p8",
-        liveLink: null,
-        githubLink: "https://github.com/ayazmirza54/pingservice",
-        technologies: ["AWS EC2"],
-    },
-    {
-        id: 10,
-        title: "System Metrics Logging Script",
-        description: "This script logs system metrics (CPU usage and memory usage) to a PostgreSQL database.",
-        image: null,
-        liveLink: null,
-        githubLink: "https://github.com/ayazmirza54/system-metrics-monitoring-script",
-        technologies: ["PostgreSQL"],
-    },
+const DEVOPS_PROJECTS: Project[] = [
+  {
+    title: "UnixBot",
+    description: "Describe a shell task in plain language to get a Unix command.",
+    image: "p5",
+    liveLink: "https://unix-bot.streamlit.app/",
+    githubLink: "https://github.com/ayazmirza54/unixbot",
+    technologies: ["Gemini API", "Streamlit"],
+  },
+  {
+    title: "QuerySmith",
+    description: "Generate SQL queries from natural-language questions with Gemini.",
+    image: "p6",
+    liveLink: "https://query-smith.streamlit.app/",
+    githubLink: "https://github.com/ayazmirza54/chat-with-db",
+    technologies: ["Gemini API", "SQL", "Streamlit"],
+  },
+  {
+    title: "EC2 Manager TUI",
+    description: "Manage EC2 instances from a Python terminal interface built on the AWS SDK.",
+    image: "p7",
+    liveLink: null,
+    githubLink: "https://github.com/ayazmirza54/ec2-manager-tui",
+    technologies: ["Python", "AWS SDK", "EC2"],
+  },
+  {
+    title: "Keep Alive EC2 Script",
+    description: "This script keeps an EC2 instance alive by pinging it every 10 minutes.",
+    image: "p8",
+    liveLink: null,
+    githubLink: "https://github.com/ayazmirza54/pingservice",
+    technologies: ["AWS EC2"],
+  },
+  {
+    title: "System Metrics Logging Script",
+    description: "This script logs system metrics (CPU usage and memory usage) to a PostgreSQL database.",
+    image: null,
+    liveLink: null,
+    githubLink: "https://github.com/ayazmirza54/system-metrics-monitoring-script",
+    technologies: ["PostgreSQL"],
+  },
 ];
 
 // ============ Projects: Other Noteworthy ============
-export const OTHER_PROJECTS = [
-    {
-        id: 11,
-        title: "StudySensei",
-        description: "Quiz Generator using Gemini AI API",
-        githubLink: "https://github.com/ayazmirza54/studysensei/",
-        liveLink: "https://studysensei.vercel.app/",
-        technologies: ["React", "TailwindCSS", "Gemini AI API"],
-    },
-    {
-        id: 12,
-        title: "Movie Finder",
-        description: "Movie Finder app using the Movie Database API",
-        githubLink: "https://github.com/ayazmirza54/movie-finder",
-        liveLink: "https://movie-finder-lake-six.vercel.app/",
-        technologies: ["JavaScript", "HTML/CSS", "Movie Database API"],
-    },
-    {
-        id: 13,
-        title: "Stone Paper Scissors",
-        description: "Stone Paper Scissor Game using React and TailwindCSS",
-        githubLink: null,
-        liveLink: "https://rock-paper-scrissors.netlify.app/",
-        technologies: ["HTML/CSS", "JavaScript"],
-    },
-    {
-        id: 14,
-        title: "Quote Generator",
-        description: "Quote Generator using an external API",
-        githubLink: null,
-        liveLink: "https://quote-generator-live.netlify.app",
-        technologies: ["React", "NodeJS", "Axios"],
-    },
+const OTHER_PROJECTS: Project[] = [
+  {
+    title: "StudySensei",
+    description: "Quiz Generator using Gemini AI API",
+    githubLink: "https://github.com/ayazmirza54/studysensei/",
+    liveLink: "https://studysensei.vercel.app/",
+    technologies: ["React", "TailwindCSS", "Gemini AI API"],
+  },
+  {
+    title: "Movie Finder",
+    description: "Movie Finder app using the Movie Database API",
+    githubLink: "https://github.com/ayazmirza54/movie-finder",
+    liveLink: "https://movie-finder-lake-six.vercel.app/",
+    technologies: ["JavaScript", "HTML/CSS", "Movie Database API"],
+  },
+  {
+    title: "Stone Paper Scissors",
+    description: "Stone Paper Scissor Game using React and TailwindCSS",
+    githubLink: null,
+    liveLink: "https://rock-paper-scrissors.netlify.app/",
+    technologies: ["HTML/CSS", "JavaScript"],
+  },
+  {
+    title: "Quote Generator",
+    description: "Quote Generator using an external API",
+    githubLink: null,
+    liveLink: "https://quote-generator-live.netlify.app",
+    technologies: ["React", "NodeJS", "Axios"],
+  },
 ];
 
-// ============ Blogs ============
+export const categories = {
+  "Data & cloud": [openitio, factory, ...DEVOPS_PROJECTS],
+  "AI & web": [pixelbench, buy, ...WEBDEV_AI_PROJECTS, ...OTHER_PROJECTS],
+  "Developer tools": [unlinux, gamepad, automate, manuals, echofy],
+};
+export const allProjects = Object.values(categories).flat();
+export const featured = [openitio, factory, pixelbench, unlinux, gamepad, automate];
+
 export const BLOGS = [
-    {
-        title: "Intellisketch : AI powered drawing tool 🖌️",
-        preview: "IntelliSketch: Building an AI-Powered Mathematical Sketching App",
-        date: "Oct 12, 2024",
-        readTime: "5 min read",
-        link: "https://dev.to/ayazmirza54/intellisketch-ai-powered-drawing-tool-3i8e",
-        platform: "Dev.to",
-    },
-    {
-        title: "Migrating my app from chatgpt API to Gemini AI API",
-        preview: "Migrating my app from chatgpt API to Gemini AI API",
-        date: "Sept 14, 2024",
-        readTime: "4 min read",
-        link: "https://dev.to/ayazmirza54/migrating-my-app-from-chatgpt-api-to-gemini-ai-api-557o",
-        platform: "Dev.to",
-    },
-    {
-        title: "🤖 chatGPT on loop➰ using babyAGI and AutoGPT",
-        preview: "Using babyAGI and AutoGPT to interact with chatGPT on loop",
-        date: "Apr 13, 2023",
-        readTime: "6 min read",
-        link: "https://dev.to/ayazmirza54/chatgpt-on-loop-using-babyagi-and-autogpt-29c8",
-        platform: "Dev.to",
-    },
-    {
-        title: "Text and Code Utilities App using OpenAI API",
-        preview: "Building a Text and Code Utilities App using OpenAI API",
-        date: "Jan 28, 2023",
-        readTime: "7 min read",
-        link: "https://dev.to/ayazmirza54/text-and-code-utilities-app-using-openai-api-4m13",
-        platform: "Dev.to",
-    },
+  {
+    title: "Building IntelliSketch, an AI drawing tool",
+    date: "Oct 12, 2024",
+    readTime: "5 min read",
+    link: "https://dev.to/ayazmirza54/intellisketch-ai-powered-drawing-tool-3i8e",
+  },
+  {
+    title: "Migrating my app from the ChatGPT API to Gemini",
+    date: "Sept 14, 2024",
+    readTime: "4 min read",
+    link: "https://dev.to/ayazmirza54/migrating-my-app-from-chatgpt-api-to-gemini-ai-api-557o",
+  },
+  {
+    title: "Running ChatGPT in a loop with BabyAGI and AutoGPT",
+    date: "Apr 13, 2023",
+    readTime: "6 min read",
+    link: "https://dev.to/ayazmirza54/chatgpt-on-loop-using-babyagi-and-autogpt-29c8",
+  },
+  {
+    title: "Text and Code Utilities App using OpenAI API",
+    date: "Jan 28, 2023",
+    readTime: "7 min read",
+    link: "https://dev.to/ayazmirza54/text-and-code-utilities-app-using-openai-api-4m13",
+  },
 ];

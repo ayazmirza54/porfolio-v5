@@ -1,42 +1,385 @@
-import './App.css'
-import { Portfolio } from "@/components/Portfolio"
-import { lazy, Suspense, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ArrowUp,
+  Award,
+  BadgeCheck,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  Clock3,
+  Copy,
+  Download,
+  FolderGit2,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  Trophy,
+  X,
+} from "lucide-react";
+import { FaGithub, FaLinkedinIn, FaDev, FaXTwitter } from "react-icons/fa6";
+import Projects from "./components/Projects";
+import {
+  profile,
+  nav,
+  experience,
+  toolkit,
+  automations,
+  annualHours,
+  credentials,
+  allProjects,
+  BLOGS,
+} from "./constants";
 
-// The Lottie player is large, so load it in its own chunk instead of the main bundle
-const WelcomeScreen = lazy(() => import('./components/WelcomeScreen').then((m) => ({ default: m.WelcomeScreen })));
-
-const WELCOME_SEEN_KEY = 'welcome-seen';
-
-function shouldShowWelcome() {
-  try {
-    return sessionStorage.getItem(WELCOME_SEEN_KEY) !== '1';
-  } catch {
-    return true;
-  }
+function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const button = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    function update() {
+      const current = sections.filter((el) => el.getBoundingClientRect().top <= 115).at(-1);
+      setActive(current?.id ?? "");
+    }
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
+  return (
+    <header
+      ref={header}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          button.current?.focus();
+        }
+      }}
+    >
+      <div className="wrap bar">
+        <a className="logo" href="#hero" aria-label="AM. Ayaz Mirza, home" onClick={() => setOpen(false)}>
+          AM<span>.</span>
+        </a>
+        <button
+          className="toggle interactive"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="main-nav"
+          ref={button}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="main-nav" className={open ? "open" : ""} aria-label="Main">
+          {nav.map(([id, label]) => (
+            <a
+              key={id}
+              href={"#" + id}
+              aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a className="talk" href="#contact" onClick={() => setOpen(false)}>
+          Let’s talk <ArrowUpRight size={17} />
+        </a>
+      </div>
+    </header>
+  );
 }
 
-function App() {
-  const [showWelcome, setShowWelcome] = useState(shouldShowWelcome);
+function Socials() {
+  return (
+    <div className="social">
+      <a href={profile.github} aria-label="GitHub">
+        <FaGithub />
+      </a>
+      <a href={profile.linkedin} aria-label="LinkedIn">
+        <FaLinkedinIn />
+      </a>
+      <a href="https://x.com/ayazmirza54" aria-label="X">
+        <FaXTwitter />
+      </a>
+      <a href="https://dev.to/ayazmirza54" aria-label="DEV Community">
+        <FaDev />
+      </a>
+    </div>
+  );
+}
+function Resume() {
+  return (
+    <a className="btn" download="Ayaz_Mirza_Resume.pdf" href={profile.resume}>
+      <Download size={18} /> Résumé
+    </a>
+  );
+}
 
-  const handleWelcomeComplete = () => {
-    try {
-      sessionStorage.setItem(WELCOME_SEEN_KEY, '1');
-    } catch {
-      // Storage unavailable (private mode etc.): the intro just plays again next time
-    }
-    setShowWelcome(false);
-  };
-
+const stats = [
+  { icon: CalendarDays, value: "7+", label: "Years in engineering", href: "#work-experience" },
+  { icon: FolderGit2, value: allProjects.length, label: "Projects", href: "#projects" },
+  { icon: Clock3, value: "~" + annualHours, label: "Est. hours saved yearly", href: "#impact" },
+  {
+    icon: BadgeCheck,
+    value: credentials.length,
+    label: "Google Cloud credentials",
+    href: "#achievements",
+  },
+];
+function Hero() {
   return (
     <>
-      {showWelcome && (
-        <Suspense fallback={<div className="fixed inset-0 z-[9999] bg-[#09090b]" />}>
-          <WelcomeScreen onComplete={handleWelcomeComplete} />
-        </Suspense>
-      )}
-      <Portfolio />
+      <section id="hero" aria-label="Introduction">
+        <div className="scene" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="wrap intro">
+          <div className="hello">
+            <span aria-hidden="true">&gt;_</span> Hello, I’m
+          </div>
+          <h1>{profile.name}</h1>
+          <p className="role">
+            Data Engineer
+            <span aria-hidden="true" />
+          </p>
+          <p className="lead">
+            Senior Consultant at <strong>Wipro</strong>. I build data pipelines and automate recovery for
+            banking and telecom systems.
+          </p>
+          <div className="ctas">
+            <a className="btn primary" href="#projects">
+              View projects <ArrowDown size={18} />
+            </a>
+            <Resume />
+          </div>
+          <div className="meta">
+            <Socials />
+            <span>
+              <MapPin size={16} /> {profile.location}
+            </span>
+          </div>
+        </div>
+      </section>
+      <div className="stats wrap">
+        {stats.map(({ icon: Icon, value, label, href }) => (
+          <a key={label} href={href}>
+            <Icon aria-hidden />
+            <div>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          </a>
+        ))}
+      </div>
     </>
-  )
+  );
 }
 
-export default App
+function About() {
+  return (
+    <section id="about" className="wrap block split">
+      <div>
+        <h2>About me</h2>
+        <p>
+          I’m based in Lucknow, India. I started building telecom pipelines in 2019 and now look after an
+          Ab Initio platform on AWS for a UK bank.
+        </p>
+        <p>
+          When a nightly batch fails, I want the engineer on call to know what broke, who owns it and
+          whether it’s safe to restart. That’s the problem behind my work on monitoring, recovery scripts
+          and voice agents.
+        </p>
+      </div>
+      <dl id="tech-stack">
+        {toolkit.map(([name, tools]) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{tools}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Impact() {
+  return (
+    <section id="impact" className="wrap block split">
+      <div>
+        <h2>Engineering impact</h2>
+        <div className="total">~{annualHours} hours</div>
+        <p>Estimated team time saved each year across {automations.length} automations.</p>
+        <p className="small">
+          I multiplied the minutes per manual task by its monthly frequency and then by 12. Expand each
+          task to see the assumptions.
+        </p>
+      </div>
+      <div>
+        {automations.map((task) => (
+          <details key={task.name}>
+            <summary>
+              <span>{task.name}</span>
+              <b>{task.hours} h/yr</b>
+              <ChevronDown size={17} />
+            </summary>
+            <p>{task.detail}</p>
+            <p className="basis">
+              {task.minutes} min × {task.runs} runs/month × 12 months
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+function Achievements() {
+  return (
+    <section id="achievements" className="wrap block">
+      <div className="section-top">
+        <h2>Achievements</h2>
+        <a href={profile.badges}>
+          All skill badges <ArrowUpRight />
+        </a>
+      </div>
+      <div className="badges">
+        {credentials.map((cert) => (
+          <a key={cert.id} href={"https://www.credly.com/badges/" + cert.id + "/public_url"}>
+            <Award size={34} aria-hidden />
+            <div>
+              <p>{cert.level}</p>
+              <h3>{cert.name}</h3>
+              <p className="small">
+                {cert.issued} – {cert.expires}
+              </p>
+              <span>
+                Verify on Credly <ArrowUpRight size={16} />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div className="awards">
+        <div>
+          <Trophy />
+          Best Individual in Delivery Operations
+        </div>
+        <div>
+          <Trophy />
+          Best Delivery Support Function · Team award, FY22
+        </div>
+      </div>
+    </section>
+  );
+}
+function Contact() {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), 3500);
+    return () => clearTimeout(timer);
+  }, [message]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setMessage("Copied");
+    } catch {
+      setMessage("Select the email address to copy it.");
+    }
+  }
+  return (
+    <section className="wrap block contact" id="contact">
+      <h2>Let’s talk</h2>
+      <p>Working on a data platform or hiring a data engineer?</p>
+      <div className="email">
+        <a href={"mailto:" + profile.email}>
+          <Mail />
+          {profile.email}
+        </a>
+        <button className="interactive" aria-label="Copy email address" onClick={copy}>
+          {message === "Copied" ? <Check /> : <Copy />}
+        </button>
+      </div>
+      <div role="status">{message}</div>
+      <div className="ctas">
+        <Resume />
+        <a className="phone" href={"tel:" + profile.phone.replaceAll(" ", "")}>
+          <Phone size={16} />
+          {profile.phone}
+        </a>
+      </div>
+    </section>
+  );
+}
+export default function App() {
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <About />
+        <Projects />
+        <section className="wrap block" id="work-experience">
+          <h2>Experience</h2>
+          {experience.map((job) => (
+            <article key={job.dates} className="job">
+              <div>{job.dates}</div>
+              <div>
+                <h3>{job.company}</h3>
+                <span>{job.role}</span>
+              </div>
+              <p>{job.description}</p>
+            </article>
+          ))}
+          <p className="education">
+            B.Tech in Computer Science · Dr. A.P.J. Abdul Kalam Technical University · 2019
+          </p>
+        </section>
+        <Impact />
+        <Achievements />
+        <section className="wrap block" id="blogs">
+          <div className="section-top">
+            <h2>Writing</h2>
+            <a href="https://dev.to/ayazmirza54">
+              All posts on DEV <ArrowUpRight />
+            </a>
+          </div>
+          {BLOGS.map((post) => (
+            <a className="post" key={post.link} href={post.link}>
+              <span>{post.date}</span>
+              <strong>{post.title}</strong>
+              <span>{post.readTime}</span>
+              <ArrowUpRight />
+            </a>
+          ))}
+        </section>
+        <Contact />
+      </main>
+      <footer className="wrap">
+        <span>© {new Date().getFullYear()} Ayaz Mirza</span>
+        <Socials />
+        <a href="#hero">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </footer>
+    </>
+  );
+}

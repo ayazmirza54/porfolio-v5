@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# Ayaz Mirza · Data engineering portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Portfolio](https://www.ayazmirza54.in/) · [Terminal card](https://www.ayazmirza54.in/dev)
 
-Currently, two official plugins are available:
+![Ayaz Mirza and Pengu at a moonlit lake](public/og.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+React, TypeScript and Vite. The production build includes pre-rendered HTML, local fonts, an original pixel landscape and a searchable project archive. The hero, featured projects, job history, impact calculations, credentials, writing and contact links work without JavaScript.
 
-## React Compiler
+## Local development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use Node.js 22.12+ or 24 with npm.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Production checks
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run lint
+npm run build
+npm test
+npm run preview
 ```
+
+The build generates the landscape, checks TypeScript, bundles the site into `dist/` and renders the initial HTML. Tests inspect that build for broken internal links, missing assets, duplicate IDs and inconsistent portfolio data. They also check the Vercel terminal handler directly. Vite preview serves the static site only.
+
+## Updating the portfolio
+
+- Edit `src/constants.ts` for project records, jobs, credentials and automation assumptions. Add a new project to one category and reuse that object in `featured` to promote it. The total is computed from all categories.
+- Annual hours are estimates. Each task contributes manual minutes per run × monthly runs × 12 ÷ 60. The impact section exposes these inputs.
+- Edit `src/App.tsx` for the introduction and about text. Keep the text in `api/dev.js` and the metadata in `index.html` consistent.
+- Replace `public/AyazMirzaResume.pdf` when a new public résumé is ready. The social preview is a 1200 × 630 capture of the hero saved as `public/og.jpg`.
+- Edit `scripts/scene.mjs` to change the pixel art. The predev and prebuild scripts regenerate `public/night.png`. No rendering library runs in the browser.
+- Vercel uses `npm run build` and the `dist` output directory. The existing rewrite maps `/dev` to the terminal card. The existing Sidealytics script is independent of the portfolio UI.
