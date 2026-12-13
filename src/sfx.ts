@@ -95,6 +95,12 @@ export const sfx = {
     tone(988, 0.08, { vol: 0.07 });
     tone(1319, 0.3, { vol: 0.07, at: 0.08 });
   },
+  // Victory jingle: a rising arpeggio that lands on a held high C
+  fanfare: () => {
+    [523, 659, 784].forEach((f, i) => tone(f, 0.09, { vol: 0.06, at: i * 0.09 }));
+    tone(1047, 0.45, { vol: 0.07, at: 0.27 });
+    tone(1319, 0.45, { type: "triangle", vol: 0.03, at: 0.27 });
+  },
   flip: () => [392, 523, 659, 784].forEach((f, i) => tone(f, 0.08, { vol: 0.05, at: i * 0.04 })),
   // Game-style "voice": one random-pitched blip per syllable-ish chunk of the line
   talk: (line: string) => {

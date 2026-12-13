@@ -140,7 +140,6 @@ nav,
 .actions a,
 .empty button,
 .badges a,
-.awards div,
 summary,
 .email,
 .email a,
@@ -357,7 +356,6 @@ h1 {
 .cards,
 .job,
 .badges,
-.awards,
 .post {
   display: grid;
   gap: 20px;
@@ -447,8 +445,7 @@ dd,
 .project p,
 .job p,
 .education,
-.badges p,
-.awards {
+.badges p {
   font-size: 0.94rem;
 }
 .section-top {
@@ -642,12 +639,11 @@ details .basis {
   font-size: 0.8rem;
   margin: 8px 0 17px;
 }
-.badges,
-.awards {
+.badges {
   grid-template-columns: 1fr 1fr;
 }
-.awards svg {
-  color: #f8cc70;
+.badges + .badges {
+  margin-top: 20px;
 }
 .badges h3 {
   margin: 4px 0;
@@ -659,13 +655,6 @@ details .basis {
 }
 .badges .small {
   font-size: 0.81rem;
-}
-.awards {
-  margin-top: 25px;
-  color: #d2ddf2;
-}
-.awards svg {
-  width: 19px;
 }
 .post {
   grid-template-columns: 160px 1fr auto 22px;
@@ -908,7 +897,6 @@ footer {
     font-size: 36px;
   }
   .badges,
-  .awards,
   .job,
   .cards {
     grid-template-columns: 1fr;
@@ -1215,6 +1203,46 @@ details[open] > p {
     gap: 4px;
   }
 }
+/* Shooting stars: a pixel head with a fading tail, streaking down-left like the painted ones */
+.meteor {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 120px;
+  height: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, #fff, #9fe3ffaa 20%, transparent);
+  transform-origin: left center;
+  animation: meteor 9s linear var(--delay) infinite;
+}
+.meteor::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  box-shadow: 0 0 10px 3px #80dbff;
+}
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: rotate(-28deg) translateX(0) scaleX(0.2);
+  }
+  2% {
+    opacity: 1;
+  }
+  9% {
+    opacity: 1;
+    transform: rotate(-28deg) translateX(calc(-0.75 * var(--len))) scaleX(1);
+  }
+  12%,
+  100% {
+    opacity: 0;
+    transform: rotate(-28deg) translateX(calc(-1 * var(--len))) scaleX(0.4);
+  }
+}
 /* Avatar: placed in the 600x280 scene's own pixels, so it stays on the shore at every width.
    --s is one scene pixel; it mirrors background-size: cover. */
 .cast {
@@ -1326,7 +1354,6 @@ header::after {
   .post,
   details,
   .credential,
-  .awards > div,
   #tech-stack > div,
   .education {
     animation: rise linear backwards;

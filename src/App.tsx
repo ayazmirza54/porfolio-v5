@@ -15,12 +15,12 @@ import {
   MapPin,
   Menu,
   Phone,
-  Trophy,
   X,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaDev, FaXTwitter } from "react-icons/fa6";
 import TechStack from "./components/TechStack";
 import Credential from "./components/Credential";
+import Award, { type AwardInfo } from "./components/Award";
 import Projects from "./components/Projects";
 import {
   profile,
@@ -247,6 +247,13 @@ function Avatar() {
   );
 }
 
+// Shooting stars: start position (% of the scene), delay into the 9s cycle, travel distance
+const meteors = [
+  [80, 4, 0.6, 420],
+  [95, 12, 3.4, 360],
+  [56, 3, 5.9, 300],
+  [90, 0, 7.8, 460],
+];
 function Hero() {
   return (
     <>
@@ -255,6 +262,13 @@ function Hero() {
           <i />
           <i />
           <i />
+          {meteors.map(([x, y, delay, length]) => (
+            <b
+              key={delay}
+              className="meteor"
+              style={{ "--x": x + "%", "--y": y + "%", "--delay": delay + "s", "--len": length + "px" } as CSSProperties}
+            />
+          ))}
         </div>
         <div className="cast">
           <Avatar />
@@ -351,6 +365,10 @@ function Impact() {
     </section>
   );
 }
+const awards: AwardInfo[] = [
+  { name: "Best Individual in Delivery Operations", kind: "Individual award", sprite: "trophy" },
+  { name: "Best Delivery Support Function", kind: "Team award", year: "FY22", sprite: "medal" },
+];
 function Achievements() {
   return (
     <section id="achievements" className="wrap block">
@@ -365,15 +383,10 @@ function Achievements() {
           <Credential key={cert.id} cert={cert} />
         ))}
       </div>
-      <div className="awards">
-        <div>
-          <Trophy />
-          Best Individual in Delivery Operations
-        </div>
-        <div>
-          <Trophy />
-          Best Delivery Support Function · Team award, FY22
-        </div>
+      <div className="badges">
+        {awards.map((award) => (
+          <Award key={award.name} award={award} />
+        ))}
       </div>
     </section>
   );

@@ -1,20 +1,10 @@
-import { useState, type PointerEvent } from "react";
+import { useState } from "react";
+import { tilt, untilt } from "../tilt";
 import { ArrowUpRight, Rotate3D } from "lucide-react";
 import type { credentials } from "../constants";
 import "./credential.css";
 
 type Certificate = (typeof credentials)[number];
-
-// Only the nested turntable flips. Pointer tilt stays relative to the fixed stage.
-function tilt(event: PointerEvent<HTMLDivElement>) {
-  if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    return;
-  const stage = event.currentTarget;
-  const { left, top, width, height } = stage.getBoundingClientRect();
-  const x = (event.clientX - left) / width - 0.5;
-  const y = (event.clientY - top) / height - 0.5;
-  stage.style.setProperty("--tilt", "rotateX(" + -y * 32 + "deg) rotateY(" + x * 44 + "deg)");
-}
 
 export default function Credential({ cert }: { cert: Certificate }) {
   const [flipped, setFlipped] = useState(false);
@@ -24,8 +14,8 @@ export default function Credential({ cert }: { cert: Certificate }) {
       <div
         className={"badge-stage " + cert.shape}
         onPointerMove={tilt}
-        onPointerLeave={(event) => event.currentTarget.style.removeProperty("--tilt")}
-        onPointerCancel={(event) => event.currentTarget.style.removeProperty("--tilt")}
+        onPointerLeave={untilt}
+        onPointerCancel={untilt}
       >
         <div className="badge-tilt">
           <div className={"badge-solid" + (flipped ? " flipped" : "")}>
