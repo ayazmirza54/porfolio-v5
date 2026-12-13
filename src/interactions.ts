@@ -1,4 +1,5 @@
 import { sfx, unlock, type SfxName } from "./sfx";
+import { syncMusic } from "./music";
 
 const INTERACTIVE = "a, button, summary, [data-sfx]";
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,7 +48,11 @@ function countUp() {
 export function wireInteractions() {
   let lastHovered: Element | null = null;
 
-  const onGesture = () => unlock();
+  // A gesture unlocks audio, so music a visitor turned on last time can start again
+  const onGesture = () => {
+    unlock();
+    syncMusic();
+  };
 
   const onPointerOver = (e: PointerEvent) => {
     const target = e.target as Element;
@@ -85,6 +90,7 @@ export function wireInteractions() {
   document.addEventListener("click", onClick, true);
   document.addEventListener("input", onInput);
   document.addEventListener("pointermove", onPointerMove, { passive: true });
+  document.addEventListener("visibilitychange", syncMusic);
   const stopCount = countUp();
   return () => {
     window.removeEventListener("pointerdown", onGesture, true);
@@ -93,6 +99,7 @@ export function wireInteractions() {
     document.removeEventListener("click", onClick, true);
     document.removeEventListener("input", onInput);
     document.removeEventListener("pointermove", onPointerMove);
+    document.removeEventListener("visibilitychange", syncMusic);
     stopCount();
   };
 }

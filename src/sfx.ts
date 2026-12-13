@@ -29,6 +29,9 @@ export function unlock() {
   if (ctx.state === "suspended") void ctx.resume();
 }
 
+// Shared with the lofi player so music and effects use one AudioContext
+export const audioContext = () => ctx;
+
 function ready() {
   return enabled && ctx?.state === "running" ? ctx : null;
 }

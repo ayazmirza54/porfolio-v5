@@ -16,6 +16,8 @@ import {
   Menu,
   Phone,
   X,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaDev, FaXTwitter } from "react-icons/fa6";
 import TechStack from "./components/TechStack";
@@ -34,6 +36,7 @@ import {
 } from "./constants";
 import { isEnabled, setEnabled, sfx, subscribe, unlock } from "./sfx";
 import { wireInteractions } from "./interactions";
+import { isPlaying, setPlaying, subscribe as subscribeMusic } from "./music";
 
 // Server snapshot is "on" so the prerendered markup matches hydration
 function SoundToggle() {
@@ -53,6 +56,24 @@ function SoundToggle() {
           sfx.coin();
         }
       }}
+    >
+      {on ? <Volume2 size={19} aria-hidden="true" /> : <VolumeX size={19} aria-hidden="true" />}
+    </button>
+  );
+}
+
+// Lofi music is off until a visitor asks for it; the equaliser dances while it plays
+function MusicToggle() {
+  const on = useSyncExternalStore(subscribeMusic, isPlaying, () => false);
+  return (
+    <button
+      type="button"
+      className="sound interactive"
+      data-sfx="none"
+      aria-pressed={on}
+      aria-label="Lofi music"
+      title={on ? "Pause lofi music" : "Play lofi music"}
+      onClick={() => setPlaying(!on)}
     >
       <span className={on ? "bars on" : "bars"} aria-hidden="true">
         <i />
@@ -127,6 +148,7 @@ function Header() {
           ))}
         </nav>
         <div className="end">
+          <MusicToggle />
           <SoundToggle />
           <a className="talk" href="#contact" onClick={() => setOpen(false)}>
             Let’s talk <ArrowUpRight size={17} />

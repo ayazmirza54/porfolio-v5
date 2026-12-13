@@ -1175,8 +1175,22 @@ details[open] > p {
 }
 .bars i {
   width: 3px;
-  height: 3px;
+  height: 5px;
   background: currentColor;
+  opacity: 0.55;
+}
+/* Resting equaliser: uneven bars so it reads as music even when off */
+.bars i:nth-child(2) {
+  height: 9px;
+}
+.bars i:nth-child(3) {
+  height: 6px;
+}
+.bars i:nth-child(4) {
+  height: 11px;
+}
+.bars.on i {
+  opacity: 1;
 }
 /* Static heights keep the on state visible when animation is off */
 .bars.on i:nth-child(odd) {
