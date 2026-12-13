@@ -10,7 +10,7 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 });
 try {
-  const { allProjects, featured, automations, annualHours, credentials, profile } =
+  const { allProjects, featured, automations, annualHours, credentials, profile, toolkit } =
     await server.ssrLoadModule("/src/constants.ts");
   const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, "Duplicate section ID");
@@ -29,7 +29,15 @@ try {
     assert.ok(html.includes(p.githubLink), p.title);
   }
   assert.equal(annualHours, automations.reduce((sum, a) => sum + a.minutes * a.runs, 0) / 5);
-  for (const c of credentials) assert.ok(html.includes(c.id));
+  const techList = html.match(/<dl id="tech-stack"[\s\S]+?<\/dl>/)?.[0] ?? "";
+  const tools = toolkit.flatMap(([, names]) => names);
+  assert.equal((techList.match(/<li><svg/g) ?? []).length, tools.length, "Each tool needs an icon");
+  for (const name of tools) assert.ok(techList.includes(name), name);
+  for (const c of credentials) {
+    assert.ok(html.includes(c.id));
+    assert.ok(html.includes('src="' + c.image + '"'), c.name);
+    assert.ok(html.includes("Flip badge for " + c.name), c.name);
+  }
   assert.equal(
     readFileSync("dist" + profile.resume)
       .subarray(0, 5)

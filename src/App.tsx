@@ -3,7 +3,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowUp,
-  Award,
   BadgeCheck,
   CalendarDays,
   Check,
@@ -20,12 +19,13 @@ import {
   X,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaDev, FaXTwitter } from "react-icons/fa6";
+import TechStack from "./components/TechStack";
+import Credential from "./components/Credential";
 import Projects from "./components/Projects";
 import {
   profile,
   nav,
   experience,
-  toolkit,
   automations,
   annualHours,
   credentials,
@@ -206,14 +206,7 @@ function About() {
           and voice agents.
         </p>
       </div>
-      <dl id="tech-stack">
-        {toolkit.map(([name, tools]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>{tools}</dd>
-          </div>
-        ))}
-      </dl>
+      <TechStack />
     </section>
   );
 }
@@ -259,19 +252,7 @@ function Achievements() {
       </div>
       <div className="badges">
         {credentials.map((cert) => (
-          <a key={cert.id} href={"https://www.credly.com/badges/" + cert.id + "/public_url"}>
-            <Award size={34} aria-hidden />
-            <div>
-              <p>{cert.level}</p>
-              <h3>{cert.name}</h3>
-              <p className="small">
-                {cert.issued} – {cert.expires}
-              </p>
-              <span>
-                Verify on Credly <ArrowUpRight size={16} />
-              </span>
-            </div>
-          </a>
+          <Credential key={cert.id} cert={cert} />
         ))}
       </div>
       <div className="awards">

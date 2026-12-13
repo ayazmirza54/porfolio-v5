@@ -140,7 +140,6 @@ nav,
 .actions a,
 .empty button,
 .badges a,
-.badges span,
 .awards div,
 summary,
 .email,
@@ -172,7 +171,7 @@ header {
 .hello span,
 .role,
 .job span,
-.badges span,
+.badges a,
 .section-top a,
 .total,
 .email a {
@@ -402,8 +401,38 @@ h1 {
 .split p {
   line-height: 1.8;
 }
-dl > div + div {
-  margin-top: 16px;
+#tech-stack {
+  container-type: inline-size;
+}
+#tech-stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#tech-stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: #d7e2f5;
+  white-space: nowrap;
+}
+@container (min-width: 310px) and (max-width: 555px) {
+  #tech-stack ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 435px) and (max-width: 555px) {
+  #tech-stack ul {
+    grid-template-columns: 1.1fr 1fr 1fr;
+  }
+}
+#tech-stack > div + div {
+  margin-top: 24px;
 }
 dt {
   color: var(--blue);
@@ -429,7 +458,7 @@ dd,
 }
 .section-top a,
 .actions a,
-.badges span,
+.badges a,
 .empty button {
   font-size: 0.88rem;
   font-weight: 550;
@@ -437,7 +466,7 @@ dd,
 }
 .section-top a:hover,
 .actions a:hover,
-.badges a:hover span,
+.badges a:hover,
 .email a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -481,7 +510,7 @@ dd,
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .project,
-.badges a {
+.credential {
   padding: 26px;
   background: var(--surface);
   border-radius: 14px;
@@ -495,7 +524,7 @@ dd,
   align-items: start;
 }
 .project:hover,
-.badges a:hover {
+.credential:hover {
   border-color: #47658e;
 }
 .project img,
@@ -614,19 +643,16 @@ details .basis {
 .awards {
   grid-template-columns: 1fr 1fr;
 }
-.badges a {
-  gap: 20px;
-  align-items: flex-start;
-}
-.badges a > svg,
 .awards svg {
   color: #f8cc70;
 }
 .badges h3 {
   margin: 4px 0;
 }
-.badges span {
-  margin-top: 16px;
+.badges a {
+  width: fit-content;
+  margin-top: 14px;
+  min-height: 36px;
 }
 .badges .small {
   font-size: 0.81rem;
@@ -906,9 +932,8 @@ footer {
     padding: 8px 11px;
     font-size: 0.75rem;
   }
-  .badges a {
+  .credential {
     padding: 20px;
-    gap: 12px;
   }
   footer .social {
     order: 3;

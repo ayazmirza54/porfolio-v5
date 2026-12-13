@@ -29,6 +29,7 @@ The build generates the landscape, checks TypeScript, bundles the site into `dis
 ## Updating the portfolio
 
 - Edit `src/constants.ts` for project records, jobs, credentials and automation assumptions. Add a new project to one category and reuse that object in `featured` to promote it. The total is computed from all categories.
+- Every entry in the tech stack has an icon in `src/components/TechStack.tsx`. The badge images come from the issuer records for [Gemini Agent Development](https://www.credly.com/badges/70568b01-d8b0-4b96-a649-4593790a60ad/public_url) and [Associate Cloud Engineer](https://www.credly.com/badges/0feeccc5-597a-4f76-8975-a717592d4ee1/public_url). Update badge images under `public/` and the matching skills in `src/constants.ts`.
 - Annual hours are estimates. Each task contributes manual minutes per run × monthly runs × 12 ÷ 60. The impact section exposes these inputs.
 - Edit `src/App.tsx` for the introduction and about text. Keep the text in `api/dev.js` and the metadata in `index.html` consistent.
 - Replace `public/AyazMirzaResume.pdf` when a new public résumé is ready. The social preview is a 1200 × 630 capture of the hero saved as `public/og.jpg`.

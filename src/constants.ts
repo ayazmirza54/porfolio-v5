@@ -43,11 +43,11 @@ export const experience = [
 ];
 
 export const toolkit = [
-  ["Data engineering", "Ab Initio, SQL, PostgreSQL, Redshift, Power BI"],
-  ["Cloud & automation", "AWS, Google Cloud, Python, Bash, Ansible, Docker"],
-  ["Monitoring", "Control Center, Splunk, Grafana, CloudWatch, Datadog"],
-  ["Web & tooling", "TypeScript, React, FastAPI, GitHub Actions"],
-];
+  ["Data engineering", ["Ab Initio", "SQL", "PostgreSQL", "Redshift", "Power BI"]],
+  ["Cloud & automation", ["AWS", "Google Cloud", "Python", "Bash", "Ansible", "Docker"]],
+  ["Monitoring", ["Control Center", "Splunk", "Grafana", "CloudWatch", "Datadog"]],
+  ["Web & tooling", ["TypeScript", "React", "FastAPI", "GitHub Actions"]],
+] as const;
 
 // Estimates from the time spent per manual run and the monthly frequency.
 export const automations = [
@@ -90,6 +90,9 @@ export const annualHours = automations.reduce((sum, task) => sum + task.hours, 0
 export const credentials = [
   {
     name: "Gemini Agent Development",
+    image: "/cert-gemini-agent.png",
+    shape: "square",
+    skills: ["ADK agents", "MCP and A2A", "Agent memory"],
     level: "Google Cloud Partner Specialist",
     issued: "Aug 2026",
     expires: "Feb 2027",
@@ -97,6 +100,9 @@ export const credentials = [
   },
   {
     name: "Associate Cloud Engineer",
+    image: "/cert-gcp-ace.webp",
+    shape: "round",
+    skills: ["Compute", "Networking", "Access control"],
     level: "Google Cloud Certified",
     issued: "Dec 2025",
     expires: "Dec 2028",
