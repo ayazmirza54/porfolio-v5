@@ -279,7 +279,7 @@ const ayazLines = [
   "Pipelines are green. Chai time.",
   "SELECT * FROM ideas WHERE fun = 1;",
   "Pengu handles the code reviews.",
-  "Nightly batch done. Nobody got paged.",
+  "I blog on DEV, Medium and Hashnode. Come say hi!",
   "Psst… the résumé button works.",
   "Building something with data? Let’s talk.",
 ];
@@ -349,8 +349,8 @@ function Hero() {
             <span aria-hidden="true" />
           </p>
           <p className="lead">
-            Senior Consultant at <strong>Wipro</strong>. I build data pipelines and automate recovery for
-            banking and telecom systems.
+            Senior Consultant at <strong>Wipro</strong>. I build data pipelines for banking and telecom
+            clients, and AI-powered tools on the side.
           </p>
           <div className="ctas">
             <a className="btn primary" href="#projects">
@@ -387,13 +387,13 @@ function About() {
       <div>
         <h2>About me</h2>
         <p>
-          I’m based in Lucknow, India. I started building telecom pipelines in 2019 and now look after an
-          Ab Initio platform on AWS for a UK bank.
+          I’m a data engineer from Lucknow, India. I’ve spent seven years at Wipro building Ab Initio
+          pipelines, first for a telecom provider and now on AWS for a UK bank.
         </p>
         <p>
-          When a nightly batch fails, I want the engineer on call to know what broke, who owns it and
-          whether it’s safe to restart. That’s the problem behind my work on monitoring, recovery scripts
-          and voice agents.
+          Outside client work, I build things to learn: AI web apps, developer tools and games, mostly with
+          Python, React and Google Cloud. I write about what I figure out on DEV, Medium and Hashnode, and
+          I’d like to spend more of my time mentoring engineers who are just starting out.
         </p>
       </div>
       <TechStack />
